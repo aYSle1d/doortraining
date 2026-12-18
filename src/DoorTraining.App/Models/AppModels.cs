@@ -196,9 +196,11 @@ public sealed class GameInfoStatus
 public sealed class EnvironmentCheck
 {
     public bool DeadlockFound { get; set; }
+    public bool DotNet10Installed { get; set; }
     public bool DeadworksInstalled { get; set; }
     public bool PluginInstalled { get; set; }
     public bool LocalesInstalled { get; set; }
+    public bool UiBootstrapInstalled { get; set; }
     public bool HudPatched { get; set; }
     public bool DeadlockRunning { get; set; }
     public bool ServerRunning { get; set; }

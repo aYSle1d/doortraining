@@ -18,18 +18,23 @@ public sealed class DeadworksServerService
             return (false, "Deadlock folder is not configured or invalid.");
         }
 
-        // 1. Ensure Deadworks + DoorTraining plugin + locales are deployed
+        // 1. Ensure .NET 10 Runtime (required by deadworks.exe) & Deadworks + Plugin + UI Bootstrap are installed
         var env = PayloadDeployService.InspectEnvironment(settings.DeadlockDir);
-        if (!env.DeadworksInstalled || !env.PluginInstalled || !env.LocalesInstalled)
+        if (!env.DotNet10Installed)
         {
-            Log("[1/5] Deploying Deadworks server & DoorTraining plugin...");
+            return (false, AppLocalizationService.Instance["msg.dotnet10_missing"]);
+        }
+
+        if (!env.DeadworksInstalled || !env.PluginInstalled || !env.LocalesInstalled || !env.UiBootstrapInstalled)
+        {
+            Log("[1/5] Deploying Deadworks server, DoorTraining plugin & Panorama UI Bootstrap...");
             var (deployOk, deployLogs) = PayloadDeployService.DeployAll(settings.DeadlockDir);
             foreach (var l in deployLogs) Log("      " + l);
             if (!deployOk) return (false, "Failed to deploy Deadworks / DoorTraining files.");
         }
         else
         {
-            Log("[1/5] Deadworks & DoorTraining plugin ready.");
+            Log("[1/5] Deadworks, DoorTraining plugin & UI Bootstrap ready.");
         }
 
         // 2. If Deadlock is NOT running, restart any stale deadworks.exe so we get a fresh clean session

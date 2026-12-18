@@ -11,11 +11,13 @@ public static class PayloadDeployService
         bool validDir = AppSettingsService.IsValidDeadlockDir(deadlockDir);
         string win64 = validDir ? Path.Combine(deadlockDir, "game", "bin", "win64") : "";
         string plugins = validDir ? Path.Combine(win64, "managed", "plugins") : "";
+        string modsVpk = validDir ? Path.Combine(deadlockDir, "game", "citadel", "deadworks_mods", "pak01_dir.vpk") : "";
         var giStatus = validDir ? GameInfoService.GetStatus(deadlockDir) : new GameInfoStatus();
 
         return new EnvironmentCheck
         {
             DeadlockFound = validDir,
+            DotNet10Installed = IsDotNet10RuntimeInstalled(),
             DeadworksInstalled = validDir
                 && File.Exists(Path.Combine(win64, "deadworks.exe"))
                 && File.Exists(Path.Combine(win64, "managed", "DeadworksManaged.dll")),
@@ -23,10 +25,28 @@ public static class PayloadDeployService
             LocalesInstalled = validDir
                 && File.Exists(Path.Combine(plugins, "locales", "en.json"))
                 && File.Exists(Path.Combine(plugins, "locales", "ru.json")),
+            UiBootstrapInstalled = validDir && File.Exists(modsVpk),
             HudPatched = giStatus.HudEnabled,
             DeadlockRunning = Process.GetProcessesByName("deadlock").Length > 0,
             ServerRunning = Process.GetProcessesByName("deadworks").Length > 0
         };
+    }
+
+    public static bool IsDotNet10RuntimeInstalled()
+    {
+        try
+        {
+            var pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+            var sharedDir = Path.Combine(pf, "dotnet", "shared", "Microsoft.NETCore.App");
+            if (Directory.Exists(sharedDir) &&
+                Directory.GetDirectories(sharedDir, "10.*").Length > 0)
+            {
+                return true;
+            }
+        }
+        catch { }
+
+        return false;
     }
 
     /// <summary>
@@ -107,7 +127,25 @@ public static class PayloadDeployService
                 logs.Add($"Deployed {locCount} locale file(s) to '{localesDst}'.");
             }
 
-            // 4. Deploy pre-verified default DoorTraining.spots.json ONLY if user doesn't have one yet
+            // 4. Deploy official Deadworks Panorama UI Bootstrap (pak01_dir.vpk) into citadel/deadworks_mods/
+            string modsDir = Path.Combine(gameDir, "citadel", "deadworks_mods");
+            Directory.CreateDirectory(modsDir);
+            string vpkDst = Path.Combine(modsDir, "pak01_dir.vpk");
+            if (!File.Exists(vpkDst))
+            {
+                string? vpkSrc = FindFirstExistingFile(
+                    Path.Combine(AppContext.BaseDirectory, "payload", "deadworks_mods", "pak01_dir.vpk"),
+                    Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "vendor", "deadworks_bootstrap", "pak01_dir.vpk"),
+                    Path.Combine(AppContext.BaseDirectory, "..", "vendor", "deadworks_bootstrap", "pak01_dir.vpk"));
+
+                if (vpkSrc != null)
+                {
+                    File.Copy(vpkSrc, vpkDst, overwrite: false);
+                    logs.Add("Installed Deadworks Panorama UI Bootstrap (citadel/deadworks_mods/pak01_dir.vpk).");
+                }
+            }
+
+            // 5. Deploy pre-verified default DoorTraining.spots.json ONLY if user doesn't have one yet
             string spotsDst = Path.Combine(win64Dir, "DoorTraining.spots.json");
             if (!File.Exists(spotsDst))
             {

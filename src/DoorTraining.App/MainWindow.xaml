@@ -135,7 +135,7 @@
                                 </StackPanel>
                                 <TextBlock x:Name="SidebarBindsText" Text="Menu: [M]   •   Restart: [V]"
                                            FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
-                                <TextBlock Text="v1.0.0 • Deadworks" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0" />
+                                <TextBlock Text="v1.0.1 • Deadworks" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0" />
                                 <TextBlock Margin="0,4,0,0" FontSize="10.5">
                                     <Hyperlink NavigateUri="https://github.com/aYSle1d"
                                                RequestNavigate="Watermark_RequestNavigate"
@@ -231,12 +231,20 @@
                                             <TextBlock x:Name="EnvDeadlockBadge" HorizontalAlignment="Right" FontWeight="Bold" />
                                         </Grid>
                                         <Grid Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding Source={x:Static svc:AppLocalizationService.Instance}, Path=[home.env_dotnet]}" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            <TextBlock x:Name="EnvDotNetBadge" HorizontalAlignment="Right" FontWeight="Bold" />
+                                        </Grid>
+                                        <Grid Margin="0,0,0,8">
                                             <TextBlock Text="{Binding Source={x:Static svc:AppLocalizationService.Instance}, Path=[home.env_deadworks]}" Foreground="{StaticResource TextSecondaryBrush}" />
                                             <TextBlock x:Name="EnvDeadworksBadge" HorizontalAlignment="Right" FontWeight="Bold" />
                                         </Grid>
                                         <Grid Margin="0,0,0,8">
                                             <TextBlock Text="{Binding Source={x:Static svc:AppLocalizationService.Instance}, Path=[home.env_plugin]}" Foreground="{StaticResource TextSecondaryBrush}" />
                                             <TextBlock x:Name="EnvPluginBadge" HorizontalAlignment="Right" FontWeight="Bold" />
+                                        </Grid>
+                                        <Grid Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding Source={x:Static svc:AppLocalizationService.Instance}, Path=[home.env_bootstrap]}" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            <TextBlock x:Name="EnvBootstrapBadge" HorizontalAlignment="Right" FontWeight="Bold" />
                                         </Grid>
                                         <Grid Margin="0,0,0,14">
                                             <TextBlock Text="{Binding Source={x:Static svc:AppLocalizationService.Instance}, Path=[home.env_hud]}" Foreground="{StaticResource TextSecondaryBrush}" />

@@ -30,13 +30,14 @@
 
 ## Quick Start (Portable Release)
 
-1. Download **`DoorTraining-Portable.zip`** from the [Releases](https://github.com/aYSle1d/doortraining/releases/latest) page and extract it anywhere.
-2. Run **`DoorTraining.App.exe`**.
-3. Verify your Deadlock path (auto-detected) and click **`LAUNCH TRAINING`**.
-4. In Deadlock:
+1. Install **[.NET 10 Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)** (required by `deadworks.exe` to host the C# training plugin).
+2. Download **`DoorTraining-Portable.zip`** from the [Releases](https://github.com/aYSle1d/doortraining/releases/latest) page and extract it anywhere.
+3. Run **`DoorTraining.App.exe`** (bundles Deadworks, `DoorTraining.dll`, EN/RU locales, 42 verified spots, and the official Deadworks Panorama UI Bootstrap `pak01_dir.vpk`).
+4. Verify your Deadlock path (auto-detected) and click **`LAUNCH TRAINING`**.
+5. In Deadlock:
    - Press **`[M]`** to toggle the in-game Panorama HUD menu (switch **EN / RU** in the top-right header).
    - Press **`[V]`** for an instant round restart (rebindable in-game or in the desktop app).
-5. When finished training, click **`STOP & RESTORE VANILLA`** before queueing normal matchmaking.
+6. When finished training, click **`STOP & RESTORE VANILLA`** before queueing normal matchmaking.
 
 ---
 
@@ -104,7 +105,7 @@ Output is generated in `dist/DoorTraining-Portable/` and `dist/DoorTraining-Port
 
 **DoorTraining** — тренажёр комбо **The Doorman (`2` Дверь + `3` Тележка)** для **Deadlock** на базе локального сервера [Deadworks](https://github.com/Deadworks-net/deadworks) (0 ms пинг) с полноценным внутриигровым Panorama HUD-меню и нативным десктоп-лаунчером на C# (.NET 10 + WPF).
 
-- **Быстрый запуск:** скачайте `DoorTraining-Portable.zip` из Releases, распакуйте и запустите `DoorTraining.App.exe` → нажмите **«ЗАПУСТИТЬ ТРЕНИРОВКУ»**.
+- **Быстрый запуск:** установите [.NET 10 Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), скачайте `DoorTraining-Portable.zip` из [Releases](https://github.com/aYSle1d/doortraining/releases/latest), распакуйте и запустите `DoorTraining.App.exe` → нажмите **«ЗАПУСТИТЬ ТРЕНИРОВКУ»** (Deadworks, плагин, 42 спота и клиентский Panorama UI Bootstrap уже внутри архива).
 - **В игре:** **`[M]`** — открыть/закрыть HUD-меню (переключатель **EN / RU** в шапке), **`[V]`** — мгновенный рестарт попытки.
 - **Перед матчмейкингом:** нажмите **«СТОП И ВЕРНУТЬ ВАНИЛЛУ»**, чтобы вернуть оригинальный `gameinfo.gi`.
 

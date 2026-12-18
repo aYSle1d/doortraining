@@ -386,8 +386,10 @@ public partial class MainWindow : Window
         var env = PayloadDeployService.InspectEnvironment(_settingsService.Current.DeadlockDir);
 
         SetBadge(EnvDeadlockBadge, env.DeadlockFound, loc["home.env_ok"], loc["home.env_missing"]);
+        SetBadge(EnvDotNetBadge, env.DotNet10Installed, loc["home.env_ok"], loc["home.env_missing"]);
         SetBadge(EnvDeadworksBadge, env.DeadworksInstalled, loc["home.env_ok"], loc["home.env_missing"]);
         SetBadge(EnvPluginBadge, env.PluginInstalled && env.LocalesInstalled, loc["home.env_ok"], loc["home.env_missing"]);
+        SetBadge(EnvBootstrapBadge, env.UiBootstrapInstalled, loc["home.env_ok"], loc["home.env_missing"]);
         SetBadge(EnvHudBadge, env.HudPatched, loc["home.env_patched"], loc["home.env_vanilla"], neutralWhenFalse: true);
 
         FooterDeadlockPath.Text = string.IsNullOrWhiteSpace(_settingsService.Current.DeadlockDir)

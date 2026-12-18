@@ -27,8 +27,10 @@
 
     "home.sec_env": "ENVIRONMENT STATUS",
     "home.env_deadlock": "Deadlock Folder",
+    "home.env_dotnet": ".NET 10 Runtime",
     "home.env_deadworks": "Deadworks Server",
     "home.env_plugin": "DoorTraining Plugin",
+    "home.env_bootstrap": "Panorama UI Bootstrap",
     "home.env_hud": "Panorama HUD Patch",
     "home.env_ok": "Ready",
     "home.env_missing": "Missing",
@@ -126,6 +128,7 @@
     "msg.server_started": "Server is ONLINE on port {port}. Connecting Deadlock...",
     "msg.server_stopped": "Server stopped and vanilla restored.",
     "msg.confirm_clear_history": "Clear all saved session history?",
+    "msg.dotnet10_missing": ".NET 10 Runtime (x64) is required by deadworks.exe to run the training plugin.\n\nDownload it from: https://dotnet.microsoft.com/en-us/download/dotnet/10.0",
     "msg.error_title": "DoorTraining — Error",
     "msg.info_title": "DoorTraining"
   }

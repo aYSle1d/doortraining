@@ -27,8 +27,10 @@
 
     "home.sec_env": "СОСТОЯНИЕ ОКРУЖЕНИЯ",
     "home.env_deadlock": "Папка Deadlock",
+    "home.env_dotnet": ".NET 10 Runtime",
     "home.env_deadworks": "Сервер Deadworks",
     "home.env_plugin": "Плагин DoorTraining",
+    "home.env_bootstrap": "Panorama UI Bootstrap",
     "home.env_hud": "Патч Panorama HUD",
     "home.env_ok": "Готово",
     "home.env_missing": "Не найдено",
@@ -126,6 +128,7 @@
     "msg.server_started": "Сервер ОНЛАЙН (порт {port}). Подключаем Deadlock...",
     "msg.server_stopped": "Сервер остановлен, ванилла восстановлена.",
     "msg.confirm_clear_history": "Очистить всю сохранённую историю сессий?",
+    "msg.dotnet10_missing": "Для работы сервера deadworks.exe требуется установленный .NET 10 Runtime (x64).\n\nСкачать: https://dotnet.microsoft.com/en-us/download/dotnet/10.0",
     "msg.error_title": "DoorTraining — Ошибка",
     "msg.info_title": "DoorTraining"
   }

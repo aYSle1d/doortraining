@@ -58,6 +58,15 @@ New-Item -ItemType Directory -Force -Path $localesDst | Out-Null
 Copy-Item -Path (Join-Path $root "src\DoorTraining\bin\Release\net10.0\DoorTraining.dll") -Destination $pluginDst -Force
 Copy-Item -Path (Join-Path $root "src\DoorTraining\Locales\*.json") -Destination $localesDst -Force
 
+# Bundle official Deadworks Panorama UI Bootstrap (pak01_dir.vpk) for clean PCs
+$bootstrapSrc = Join-Path $root "vendor\deadworks_bootstrap\pak01_dir.vpk"
+if (Test-Path $bootstrapSrc) {
+    $modsDst = Join-Path $payloadDir "deadworks_mods"
+    New-Item -ItemType Directory -Force -Path $modsDst | Out-Null
+    Copy-Item -Path $bootstrapSrc -Destination (Join-Path $modsDst "pak01_dir.vpk") -Force
+    Write-Host "      Bundled official Deadworks Panorama UI Bootstrap (pak01_dir.vpk)." -ForegroundColor Green
+}
+
 # Bundle pre-verified non-custom spots pack if available on this PC
 $spotsSrc = Join-Path $DeadlockDir "game\bin\win64\DoorTraining.spots.json"
 if (Test-Path $spotsSrc) {
@@ -81,11 +90,13 @@ DoorTraining — Doorman 2+3 Desktop Trainer (Portable)
 =====================================================
 
 Quick Start:
+0. Make sure .NET 10 Runtime (x64) is installed (required by deadworks.exe):
+   https://dotnet.microsoft.com/en-us/download/dotnet/10.0
 1. Run DoorTraining.App.exe
 2. The app auto-detects your Steam Deadlock folder (or set it in Settings).
-3. Click "LAUNCH TRAINING" — it automatically installs Deadworks + DoorTraining plugin,
-   enables Panorama HUD in gameinfo.gi (with backup), starts the local 0ms server,
-   and connects Deadlock.
+3. Click "LAUNCH TRAINING" — it automatically installs Deadworks + DoorTraining plugin
+   + Panorama UI Bootstrap (pak01_dir.vpk), enables HUD in gameinfo.gi (with backup),
+   starts the local 0ms server, and connects Deadlock.
 4. In-game controls:
    - [M] Open/Close Panorama HUD Menu (switch EN/RU in top-right header)
    - [V] Quick Restart round (customizable in Settings or in-game Binds tab)
