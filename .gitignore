@@ -1,0 +1,18 @@
+# Build artifacts
+bin/
+obj/
+dist/
+data/
+*.user
+*.log
+
+# Vendor / downloaded binaries
+vendor/
+
+# Internal project notes (kept locally only)
+docs/
+
+# IDE
+.vs/
+.vscode/
+.idea/

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DoorTraining</AssemblyName>
+    <RootNamespace>DoorTraining</RootNamespace>
+    <VendorManagedDir>$(MSBuildProjectDirectory)\..\..\vendor\deadworks\game\bin\win64\managed</VendorManagedDir>
+    <DeadlockManagedDir Condition="'$(DeadlockManagedDir)' == '' and Exists('$(VendorManagedDir)\DeadworksManaged.Api.dll')">$(VendorManagedDir)</DeadlockManagedDir>
+    <DeadlockManagedDir Condition="'$(DeadlockManagedDir)' == ''">D:\Steam\steamapps\common\Deadlock\game\bin\win64\managed</DeadlockManagedDir>
+    <DeadlockPluginsDir Condition="'$(DeadlockPluginsDir)' == ''">D:\Steam\steamapps\common\Deadlock\game\bin\win64\managed\plugins</DeadlockPluginsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="DeadworksManaged.Api">
+      <HintPath>$(DeadlockManagedDir)\DeadworksManaged.Api.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DeadworksManaged.Game">
+      <HintPath>$(DeadlockManagedDir)\DeadworksManaged.Game.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Google.Protobuf">
+      <HintPath>$(DeadlockManagedDir)\Google.Protobuf.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Locales\*.json" />
+    <None Update="Locales\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>locales\%(Filename)%(Extension)</TargetPath>
+    </None>
+  </ItemGroup>
+
+  <Target Name="DeployPlugin" AfterTargets="Build" Condition="Exists('$(DeadlockPluginsDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DeadlockPluginsDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(DeadlockPluginsDir)" SkipUnchangedFiles="true" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <ItemGroup>
+      <_LocaleFiles Include="Locales\*.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LocaleFiles)" DestinationFolder="$(DeadlockPluginsDir)\locales" SkipUnchangedFiles="true" />
+    <Message Text="Deployed $(TargetFileName) and locales to $(DeadlockPluginsDir)" Importance="high" />
+  </Target>
+
+</Project>
