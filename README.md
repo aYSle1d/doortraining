@@ -30,7 +30,7 @@
 
 ## Quick Start (Portable Release)
 
-1. Download **`DoorTraining-Portable.zip`** from the [Releases](https://github.com/aYSle1d) page and extract it anywhere.
+1. Download **`DoorTraining-Portable.zip`** from the [Releases](https://github.com/aYSle1d/doortraining/releases/latest) page and extract it anywhere.
 2. Run **`DoorTraining.App.exe`**.
 3. Verify your Deadlock path (auto-detected) and click **`LAUNCH TRAINING`**.
 4. In Deadlock:
